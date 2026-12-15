@@ -130,7 +130,6 @@ def draw_map(ax, zones=True):
         else:
             ax.add_patch(Circle((o['cx'], o['cy']), o['r'], color='#444', zorder=3))
     ax.add_patch(Rectangle((W['mover_x'] - 0.2, -0.85 - 0.2), 0.4, 1.7 + 0.4, fill=False, ls='--', ec='#e07b00', lw=0.8, zorder=2))
-    ax.text(W['mover_x'] + 0.28, -1.05, 'crossing\nbox lane', fontsize=6, color='#b35f00', va='bottom')
     ax.plot(0, 0, 'k^', ms=5, zorder=5); ax.plot(*W['goal'], 'k*', ms=8, zorder=5)
     ax.set_xlim(-1.15, 13.15); ax.set_ylim(-1.45, 1.75); ax.set_aspect('equal'); ax.grid(False)
     ax.set_xlabel('x [m]'); ax.set_ylabel('y [m]')
@@ -147,7 +146,7 @@ for ax, m in zip(axs, ['fixed', 'cavn']):
         L = s['log']; ax.plot(L.gx, L.gy, color=COL[m], lw=0.7, alpha=0.8, zorder=4)
         g = np.minimum(L.gap_static, L.gap_mover); hit = g <= 0.005
         if hit.any(): ax.plot(L.gx[hit], L.gy[hit], 'x', color='k', ms=3, zorder=6)
-    ax.set_title(f'{LABEL[m]} — {sum(1 for s in trials if s["mode"] == m)} runs (x = footprint contact)', loc='left')
+    ax.set_title(f'{LABEL[m]}: {sum(1 for s in trials if s["mode"] == m)} runs   (× footprint contact,  orange dashed box: crossing-box lane)', loc='left', fontsize=7.5)
     if m == 'fixed': ax.set_xlabel('')
 save(fig, 'fig_trajectories.png')
 
@@ -174,7 +173,7 @@ for ax in axs:
         axs[0].text((max(xa, 0) + min(xb, 12)) / 2, 0.285, zn[0], ha='center', fontsize=7, fontweight='bold')
 axs[0].set_ylabel('speed [m/s]'); axs[0].set_ylim(0, 0.30); axs[0].legend(loc='lower left', ncol=2, fontsize=5.8, frameon=False)
 axs[1].axhline(0.60, color='k', ls=':', lw=0.7); axs[1].axhline(0.25, color='k', ls='--', lw=0.7)
-axs[1].text(0.1, 0.62, 'c_nom', fontsize=6); axs[1].text(0.1, 0.27, 'c_min', fontsize=6)
+axs[1].text(0.1, 0.63, '$c_{nom}$', fontsize=6.5); axs[1].text(0.1, 0.28, '$c_{min}$', fontsize=6.5)
 axs[1].set_ylabel('confidence'); axs[1].set_ylim(0, 1.02); axs[1].set_xlabel('distance along corridor x [m]')
 axs[1].legend(loc='lower left', fontsize=5.8, frameon=False)
 save(fig, 'fig_profiles.png')
@@ -182,14 +181,14 @@ save(fig, 'fig_profiles.png')
 # Fig: zone indicators (CAVN runs)
 zc = Z[Z['mode'].isin(['cavn', 'fixed', 'stopcap'])]
 if len(zc):
-    fig, axs = plt.subplots(1, 3, figsize=(7.0, 1.9))
+    fig, axs = plt.subplots(1, 3, figsize=(7.0, 1.9), gridspec_kw=dict(wspace=0.32))
     order = [z for z in W['zones'] if z in set(zc.zone)]
-    for ax, (col, lab) in zip(axs, [('mu', 'mean image intensity [0-255]'), ('n_kp', 'ORB keypoints / frame'), ('rho', 'tracking health ρ')]):
+    for ax, (col, lab) in zip(axs, [('mu', 'mean image intensity (0–255)'), ('n_kp', 'ORB keypoints / frame'), ('rho', 'tracking health ρ')]):
         data = [zc[zc.zone == z][col].values for z in order]
         bp = ax.boxplot(data, widths=0.55, patch_artist=True, showfliers=False)
         for p, z in zip(bp['boxes'], order): p.set_facecolor({'A': '#fde9b3', 'B': '#bdbdbd', 'C': '#8c8c8c', 'D': '#fde9b3'}[z[0]])
         for med in bp['medians']: med.set_color('k')
-        ax.set_xticks(range(1, len(order) + 1)); ax.set_xticklabels([ZN[z] for z in order], fontsize=6)
+        ax.set_xticks(range(1, len(order) + 1)); ax.set_xticklabels([{'A': 'A\nlit', 'B': 'B\ndark', 'C': 'C\nplain', 'D': 'D\nbox'}[z[0]] for z in order], fontsize=6)
         ax.set_title(lab)
     save(fig, 'fig_zone_indicators.png')
 

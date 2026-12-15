@@ -103,17 +103,18 @@ json.dump(results, open(os.path.join(OUT, 'ml_results.json'), 'w'), indent=1)
 # figures
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False,
                      'savefig.dpi': 300, 'axes.grid': True, 'grid.alpha': 0.25})
-fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.4))
+fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw=dict(wspace=0.95))
 ax = axs[0]
 for (name, m), c, lab in [(('all', 'mlp'), '#30638e', 'MLP, all features'), (('all', 'logreg'), '#00798c', 'Logistic, all features'),
                           (('vision', 'mlp'), '#edae49', 'MLP, camera only'), (('range', 'mlp'), '#8d8d8d', 'MLP, lidar only')]:
     fpr, tpr, _ = roc_curve(y, curves[(name, m)]); ax.plot(fpr, tpr, color=c, lw=1.1, label=f'{lab} ({results[name][m]["auroc"]:.2f})')
 fpr, tpr, _ = roc_curve(y, base['heuristic_1-cbar']); ax.plot(fpr, tpr, color='#d1495b', lw=1.1, ls='--', label=f'Heuristic 1−c̄ ({results["baselines"]["heuristic_1-cbar"]["auroc"]:.2f})')
 ax.plot([0, 1], [0, 1], 'k:', lw=0.6); ax.set_xlabel('false-positive rate'); ax.set_ylabel('true-positive rate')
-ax.set_title(f'Hazard within {H:.0f} s (clearance < {GAP_THR*100:.0f} cm), grouped 5-fold CV', fontsize=7.5); ax.legend(fontsize=6, loc='lower right', frameon=False)
+ax.set_title(f'Hazard within {H:.0f} s (clearance < {GAP_THR*100:.0f} cm), grouped 5-fold CV', fontsize=7.5); ax.legend(fontsize=6, loc='upper center', bbox_to_anchor=(0.5, -0.22), ncol=2, frameon=False)
 ax = axs[1]
+NICE = dict(scan_min='nearest lidar return', valid_front='valid lidar fraction (front)', front_d='free distance ahead', mu='image mean intensity', dscan='closing rate (lidar)', sd='image contrast', v_odom='forward speed', w_odom='yaw rate', n_in='RANSAC inliers', lap_log='sharpness (log Laplacian)', n_kp='ORB keypoints')
 imp = pd.Series(results['perm_importance_gbt']).sort_values()
-ax.barh(imp.index, imp.values, color=['#edae49' if k in VIS else '#8d8d8d' if k in RNG else '#00798c' for k in imp.index])
-ax.set_xlabel('permutation importance (drop in AUROC)'); ax.set_title('Which signals the model relies on', fontsize=7.5)
+ax.barh([NICE[k] for k in imp.index], imp.values, color=['#edae49' if k in VIS else '#8d8d8d' if k in RNG else '#00798c' for k in imp.index])
+ax.set_xlabel('permutation importance (drop in AUROC)'); ax.set_title('Which signals the model relies on', fontsize=7.5); ax.tick_params(axis='y', labelsize=6.5)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_ml.png'), bbox_inches='tight', pad_inches=0.03)
 print(json.dumps({k: results[k] for k in ['deployed', 'export_check_maxabs', 'logreg_coef', 'perm_importance_gbt']}, indent=1))
