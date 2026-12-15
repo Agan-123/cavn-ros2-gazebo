@@ -1,0 +1,61 @@
+=== Tue Dec 15 17:45:35 UTC 2026 stage=smoke N=10 WORKERS=3
+--- smoke/showcase trial (Gazebo window will open) ---
+=== Tue Dec 15 17:57:02 UTC 2026 stage=smoke N=10 WORKERS=3
+--- smoke/showcase trial (Gazebo window will open) ---
+[w0] cavn seed=0 -> wall_timeout t=138.1 contacts= 5 min_gap=0.000 img= 383 gt= True
+SMOKE TEST FAILED - send results/ folder to Claude
+=== Tue Dec 15 18:12:55 UTC 2026 stage=full N=10 WORKERS=3
+--- smoke/showcase trial (headless; set GUI=true to watch) ---
+[w0] cavn seed=0 -> goal t=75.5 contacts= 0 min_gap=0.185 img= 553 gt= True
+SMOKE TEST FAILED - send results/ folder to Claude
+=== Tue Dec 15 18:18:26 UTC 2026 stage=batch N=10 WORKERS=3
+--- 40 trials on 3 parallel headless workers ---
+=== Tue Dec 15 18:20:39 UTC 2026 stage=full N=10 WORKERS=3
+--- smoke/showcase trial (headless; set GUI=true to watch) ---
+=== Tue Dec 15 18:27:43 UTC 2026 stage=full N=10 WORKERS=3
+--- smoke/showcase trial (headless; set GUI=true to watch) ---
+[w0] cavn seed=0 -> goal t=65.3 contacts= 0 min_gap=0.045 img= 419 gt= True
+--- 40 trials on 3 parallel headless workers ---
+[w3] cavn seed=1 -> goal t=62.5 contacts= 0 min_gap=0.145 img= 523 gt= True
+[w3] stopcap seed=2 -> goal t=67.8 contacts= 0 min_gap=0.114 img= 601 gt= True
+=== Tue Dec 15 18:42:50 UTC 2026 stage=batch N=10 WORKERS=3
+--- 40 trials on 3 parallel headless workers ---
+[w3] cavn seed=1 -> goal t=63.1 contacts= 0 min_gap=0.089 img= 507 gt= True
+[w2] stopcap seed=1 -> goal t=84.3 contacts= 2 min_gap=0.000 img= 703 gt= True
+[w3] stopcap seed=2 -> goal t=67.5 contacts= 0 min_gap=0.084 img= 584 gt= True
+[w2] fixed seed=2 -> goal t=67.3 contacts= 0 min_gap=0.046 img= 582 gt= True
+[w1] fixed seed=1 -> timeout t=180.1 contacts= 1 min_gap=0.000 img= 1485 gt= True
+[w3] fixed seed=3 -> goal t=82.5 contacts= 1 min_gap=0.000 img= 648 gt= True
+[w2] explore seed=2 -> goal t=74.1 contacts= 1 min_gap=0.000 img= 569 gt= True
+[w1] explore seed=1 -> goal t=99.6 contacts= 1 min_gap=0.000 img= 796 gt= True
+[w2] cavn seed=3 -> goal t=63.9 contacts= 0 min_gap=0.070 img= 521 gt= True
+[w3] explore seed=3 -> goal t=113.7 contacts= 2 min_gap=0.000 img= 922 gt= True
+[w1] cavn seed=2 -> goal t=108.0 contacts= 2 min_gap=0.000 img= 853 gt= True
+[w2] stopcap seed=4 -> goal t=107.1 contacts= 1 min_gap=0.000 img= 839 gt= True
+[w3] cavn seed=4 -> goal t=65.9 contacts= 0 min_gap=0.056 img= 521 gt= True
+[w1] stopcap seed=3 -> goal t=46.6 contacts= 0 min_gap=0.105 img= 397 gt= True
+[w2] fixed seed=5 -> goal t=49.6 contacts= 0 min_gap=0.066 img= 409 gt= True
+[w3] stopcap seed=5 -> goal t=49.6 contacts= 0 min_gap=0.021 img= 375 gt= True
+[w1] fixed seed=4 -> goal t=67.7 contacts= 1 min_gap=0.000 img= 521 gt= True
+[w3] fixed seed=6 -> goal t=46.8 contacts= 0 min_gap=0.100 img= 360 gt= True
+[w2] explore seed=5 -> goal t=97.7 contacts= 2 min_gap=0.000 img= 740 gt= True
+[w3] explore seed=6 -> goal t=67.5 contacts= 1 min_gap=0.004 img= 520 gt= True
+[w1] explore seed=4 -> goal t=83.6 contacts= 1 min_gap=0.000 img= 631 gt= True
+[w1] cavn seed=5 -> goal t=60.1 contacts= 1 min_gap=0.000 img= 443 gt= True
+[w2] cavn seed=6 -> goal t=98.0 contacts= 4 min_gap=0.000 img= 758 gt= True
+[w3] cavn seed=7 -> goal t=70.6 contacts= 1 min_gap=0.000 img= 579 gt= True
+[w1] stopcap seed=6 -> goal t=46.8 contacts= 0 min_gap=0.072 img= 355 gt= True
+[w2] stopcap seed=7 -> goal t=47.7 contacts= 0 min_gap=0.163 img= 375 gt= True
+[w3] stopcap seed=8 -> goal t=86.4 contacts= 2 min_gap=0.000 img= 669 gt= True
+[w1] fixed seed=7 -> goal t=48.6 contacts= 0 min_gap=0.131 img= 380 gt= True
+[w2] fixed seed=8 -> goal t=48.7 contacts= 1 min_gap=0.000 img= 403 gt= True
+[w3] fixed seed=9 -> goal t=47.1 contacts= 1 min_gap=0.000 img= 355 gt= True
+[w2] explore seed=8 -> goal t=81.1 contacts= 1 min_gap=0.000 img= 639 gt= True
+[w1] explore seed=7 -> goal t=96.7 contacts= 1 min_gap=0.000 img= 731 gt= True
+[w2] cavn seed=9 -> goal t=62.4 contacts= 0 min_gap=0.085 img= 491 gt= True
+[w1] cavn seed=8 -> goal t=59.6 contacts= 1 min_gap=0.000 img= 456 gt= True
+[w3] explore seed=9 -> goal t=140.7 contacts= 6 min_gap=0.000 img= 1092 gt= True
+[w2] stopcap seed=10 -> goal t=46.5 contacts= 0 min_gap=0.091 img= 340 gt= True
+[w1] stopcap seed=9 -> goal t=84.2 contacts= 2 min_gap=0.000 img= 695 gt= True
+[w3] cavn seed=10 -> goal t=61.9 contacts= 0 min_gap=0.112 img= 498 gt= True
+[w1] fixed seed=10 -> goal t=46.5 contacts= 0 min_gap=0.075 img= 391 gt= True

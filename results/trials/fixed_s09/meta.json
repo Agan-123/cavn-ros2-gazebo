@@ -1,0 +1,6 @@
+{
+ "robot_sdf": "/tmp/cavn_w3/robot.sdf",
+ "cam_gz_topic": "/camera/image_raw",
+ "gt": true,
+ "orig_sdf": "/opt/ros/jazzy/share/turtlebot3_gazebo/models/turtlebot3_waffle/model.sdf"
+}

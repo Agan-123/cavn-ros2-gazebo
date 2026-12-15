@@ -1,0 +1,4 @@
+[INFO] [1797362173.075686740] [cavn_runner]: camera topic /cavn/camera
+[INFO] [1797362173.114238352] [cavn_runner]: /cmd_vel type ['geometry_msgs/msg/TwistStamped']
+[INFO] [1797362177.490751371] [cavn_runner]: trial start
+[INFO] [1797362477.730758722] [cavn_runner]: FINISHED {"mode": "explore", "seed": 4, "status": "goal", "n_rows": 837, "n_scan": 839, "n_img": 631, "cam_topic": "/cavn/camera", "gt": true, "mover_delay": 1.8883847178994762, "mover_speed": 0.26547490513460736, "wall_s": 305.6374180316925, "mover_blocked": 0, "t_end": 83.6, "path_len": 12.197954053596051, "min_gap": 0.0, "min_gap_static": 0.04372749872201509, "min_gap_mover": 0.0, "contacts": 1, "contacts_mover": 1, "contacts_static": 0, "near_miss": 3, "contact_time": 2.1, "n_recover": 0, "mean_v": 0.14257162828613582, "time_stop": 0.0, "time_degraded": 0.0}

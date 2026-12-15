@@ -1,0 +1,38 @@
+[INFO] [launch]: All log files can be found below /home/agansingh/.ros/log/2026-12-15-19-31-29-507422-AGAN-15081
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [15090]
+[INFO] [create-2]: process started with pid [15091]
+[INFO] [parameter_bridge-3]: process started with pid [15092]
+[INFO] [image_bridge-4]: process started with pid [15094]
+[INFO] [parameter_bridge-5]: process started with pid [15095]
+[INFO] [image_bridge-6]: process started with pid [15096]
+[create-2] [INFO] [1797363090.746611825] [ros_gz_sim]: Requesting list of world names.
+[parameter_bridge-5] [INFO] [1797363090.784586503] [cavn_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1797363090.789519869] [cavn_bridge]: Creating GZ->ROS Bridge: [/tb3/ground_truth (gz.msgs.Odometry) -> /tb3/ground_truth (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1797363090.804931821] [cavn_bridge]: Creating GZ->ROS Bridge: [/mover/joint_state (gz.msgs.Model) -> /mover/joint_state (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1797363090.816821619] [cavn_bridge]: Creating ROS->GZ Bridge: [/mover/vel (std_msgs/msg/Float64) -> /mover/vel (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797363091.731688242] [ros_gz_bridge]: Creating GZ->ROS Bridge: [clock (gz.msgs.Clock) -> clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797363091.800265228] [ros_gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797363091.905669176] [ros_gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797363091.915498743] [ros_gz_bridge]: Creating GZ->ROS Bridge: [tf (gz.msgs.Pose_V) -> tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797363091.928099937] [ros_gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/TwistStamped) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797363091.934562132] [ros_gz_bridge]: Creating GZ->ROS Bridge: [imu (gz.msgs.IMU) -> imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797363091.942224322] [ros_gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797363091.949763272] [ros_gz_bridge]: Creating GZ->ROS Bridge: [camera/camera_info (gz.msgs.CameraInfo) -> camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[create-2] [INFO] [1797363092.088751461] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-2]: process has finished cleanly [pid 15091]
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:/tmp/cavn_w3/robot.sdf:L141]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="camera_rgb_frame"]/sensor[@name="camera"]/gz_frame_id:/tmp/cavn_w3/robot.sdf:L379]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[parameter_bridge-5] [INFO] [1797363097.868055675] [cavn_bridge]: Passing message from ROS std_msgs/msg/Float64 to Gazebo gz.msgs.Double (showing msg only once per type)
+[parameter_bridge-3] [INFO] [1797363097.905502775] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[parameter_bridge-5] [INFO] [1797363265.883768221] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1797363265.885007948] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[image_bridge-4] [INFO] [1797363265.885061677] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[image_bridge-6] [INFO] [1797363265.886474670] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-5]: process has finished cleanly [pid 15095]
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 15092]
+[INFO] [image_bridge-6]: process has finished cleanly [pid 15096]
+[INFO] [image_bridge-4]: process has finished cleanly [pid 15094]
+[INFO] [gazebo-1]: process has finished cleanly [pid 15090]
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
