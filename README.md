@@ -10,6 +10,8 @@ Paper (PDF): [CAVN_Research_Paper.pdf](CAVN_Research_Paper.pdf)
 Author: **Agan Kumar Singh** — B.Tech. Automation & Robotics, USAR, GGSIPU ·
 [GitHub](https://github.com/Agan-123) · [Portfolio](https://agan-123.github.io)
 
+![The corridor in Gazebo, the robot's camera view in each zone, and the path it drove](paper_outputs/fig_world.png)
+
 ## What it does
 A TurtleBot3 Waffle drives down a 12 m corridor with four zones (lit/textured, dark tunnel, dark plain walls,
 lit with a crossing box). At 10 Hz the controller:
@@ -25,7 +27,7 @@ Python 3 with numpy, scipy, opencv (`python3-opencv`). Analysis: pandas, matplot
 
 ## Run
 ```bash
-# from a copy of this folder (e.g. git clone https://github.com/Agan-123/Agan-123.github.io && cd Agan-123.github.io/cavn-ros2-gazebo)
+git clone https://github.com/Agan-123/cavn-ros2-gazebo && cd cavn-ros2-gazebo
 bash run_experiments.sh smoke        # one trial, writes results/showcase/
 GUI=true bash run_experiments.sh smoke   # same, with the Gazebo window
 bash run_experiments.sh full         # smoke + 4 configurations x 10 seeds (3 parallel headless sims)
